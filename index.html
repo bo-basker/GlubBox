@@ -4,16 +4,27 @@
   <head>
     <title>GlubBox</title>
     <link rel="stylesheet" href="src/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Micro+5&display=swap" rel="stylesheet">
   </head>
 
   <body>
-    <canvas id="canvas"></canvas>
+    <div id="title">GLUBBOX</div>
+    <canvas id="canvas" class="bordered"></canvas>
     <script type="module" src="/src/main.ts"></script>
     <div id="menu">
-      <div id="type-list"></div>
-      <div id="brush-list"></div>
+
+      <div id="type-list-frame" class="bordered">
+        <div id="type-list-label">- - PARTICLE TYPES - -</div>
+        <div id="type-list"></div>
+      </div>
+
+      <div id="brush-list-frame" class="bordered">
+        <div id="brush-list-label">- - BRUSH SIZE - -</div>
+        <div id="brush-list"></div>
+      </div>
     </div>
-    
   </body>
 
 </html>

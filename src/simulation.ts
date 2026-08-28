@@ -1,16 +1,19 @@
 import { CANVAS_HEIGHT, CANVAS_WIDTH, context } from "./constants";
 import { Particle, ElementType, Behavior } from "./particle";
+import { Fish } from "./fish"
 
 export class Simulation {
 
     grid: Particle[][]
     nextGrid: Particle[][]
     biasDirection: boolean
+    fish: Fish[]
 
     constructor(){
         this.grid = this.generateEmptyGrid()
         this.nextGrid = this.generateEmptyGrid()
         this.biasDirection = true
+        this.fish = [new Fish(25, 25)]
     }
 
     generateEmptyGrid(): Particle[][] {
@@ -18,7 +21,7 @@ export class Simulation {
         for (let y = 0; y < CANVAS_HEIGHT; y++) {
             const row: Particle[] = []
             for (let x = 0; x < CANVAS_WIDTH; x++) 
-                row.push(new Particle(ElementType.EMPTY, 0))
+                row.push(new Particle(ElementType.AIR, 0))
             grid.push(row)
         }
         return grid
@@ -35,6 +38,9 @@ export class Simulation {
                 data[i++] = e.color.a
             }
         }
+
+        for (const f of this.fish) f.draw(data)
+        
         context.putImageData(new ImageData(data, CANVAS_WIDTH, CANVAS_HEIGHT), 0, 0)
     }
 
@@ -55,7 +61,6 @@ export class Simulation {
                 // a swap this has frame already moved the original occupant out.
                 // Skip to avoid processing this pixel again.
                 if (!this.pixelIsUnclaimed(x, y)) continue
-
 
                 // Seed mechanics
                 if (flags.has(Behavior.SEED) 
@@ -149,6 +154,8 @@ export class Simulation {
         this.grid = this.nextGrid
         this.nextGrid = this.generateEmptyGrid()
         this.biasDirection = !this.biasDirection
+
+        for (const f of this.fish) f.update(this)
     }
 
     isValidTarget(x: number, y: number, p: Particle): boolean {

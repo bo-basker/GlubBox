@@ -1,19 +1,35 @@
 body {
+  font-family: "Micro 5", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: #5a4b78;
+
   display: flex;
   align-items: center;
   justify-content: center;
   flex-direction: column;
   width: 100%;
   height: 100%;
-  background-color: #5f486e;
-  background-image: url("https://www.transparenttextures.com/patterns/white-diamond-dark.png");
-  margin-top: 80px;
+  background-color: #100D25;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    rgba(255, 255, 255, 0.025) 0px,
+    rgba(255, 255, 255, 0.025) 5px,
+    transparent 5px,
+    transparent 10px
+  );
+  margin-top: 20px;
+}
+
+#title {
+  font-size: 140px;
+  margin-top: 0px;
 }
 
 #canvas {
-  border: 8px solid black;
   width: 80%;
   image-rendering: pixelated;
+  border-width: 6px;
 }
 
 #menu {
@@ -22,26 +38,113 @@ body {
   flex: 1;
   flex-direction: row;
   padding: 12px;
+  width: 80%
+}
+
+/* Element Selection */
+
+#type-list-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px;
+  width: 80%;
+  padding: 20px;
+  background-color: #1E1837;
+}
+
+#type-list-label {
+  font-size: 40px;
 }
 
 #type-list {
   display: flex;
   flex-direction: row;
-  justify-content: space-evenly;
+  padding-top: 15px;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-items: center;
+  justify-content: center;
+
 }
 
 .type-selector {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  background-color: brown;
   width: 100px;
-  border: 8px solid black;
-  justify-content: center;
-  padding: 0px 10px;
-  margin: 5px 10px;
+  padding: 0px 15px;
   cursor: pointer;
 }
 
+.type-selector img {
+  height: 80px;
+  width: 80px;
+  border: 4px solid #5a4b78;
+  background: #2C2343;
+  box-shadow:
+    4px 4px 0 #0b0914;
+  image-rendering: pixelated;
+  padding: 10px;
+}
+
+.type-selector.selected img {
+  border-color: #C1A8DD
+}
+
+.type-selector.selected h1 {
+  color: #C1A8DD
+}
+
+.type-selector h1 {
+  margin: 10px;
+}
+
+/* Brush Size Selection */
+
+#brush-list-frame {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 10px;
+  width: 30%;
+  height: fit-content;
+  padding: 10px;
+  background-color: #1E1837;
+}
+
+#brush-list-label {
+  font-size: 30px;
+}
+
 #brush-list {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   padding: 0px 15px;
 }
+
+.brush-selector {
+  width: 70%;
+  font-size: 40px;
+  text-align: center;
+  margin: 10px;
+  border: 4px solid #5a4b78;
+  background: #2C2343;
+  box-shadow:
+    4px 4px 0 #0b0914;
+}
+
+.brush-selector.selected {
+  border-color: #C1A8DD;
+  color: #C1A8DD;
+}
+
+.bordered {
+  border: 4px solid #5a4b78;
+  background: #171329;
+  box-shadow:
+    4px 4px 0 #0b0914;
+}
+

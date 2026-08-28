@@ -34,22 +34,57 @@ function toGridCoords(e: MouseEvent): [number, number] {
 */
 
 let activeElementType: ElementType = ElementType.SAND
+let selectedDiv: HTMLDivElement | null = null
+
 for (const [name, type] of Object.entries(ElementType)) {
     if (type.flags.has(Behavior.HIDDEN)) continue
-    const s = document.createElement("h1")
+    const s = document.createElement("div")
     s.className = "type-selector"
-    s.textContent = name.toLowerCase()
+    const txt = document.createElement("h1")
+    txt.textContent = name.toUpperCase()
+    const img = document.createElement("img")
+    img.src = type.path
+    s.appendChild(img)
+    s.appendChild(txt)
+
+    if (type == ElementType.SAND) {
+        selectedDiv = s
+        selectedDiv.classList.add("selected")
+    }
+
+    
     document.getElementById("type-list")!.appendChild(s)
-    s.addEventListener("click", () => {activeElementType = type})
+
+    s.addEventListener("click", () => {
+        if (selectedDiv) selectedDiv.classList.remove("selected")
+        selectedDiv = s
+        selectedDiv.classList.add("selected")
+        activeElementType = type
+    })
 }
 
+let selectedBrush: HTMLHeadingElement | null = null
 let brushSize: number = DEFAULT_BRUSH_SIZE
+
 for (const sz of BRUSH_SIZES) {
     const s = document.createElement("h1")
-    s.className = "type-selector"
+    s.className = "brush-selector"
     s.textContent = sz.toString()
+
+    if (sz == 3) {
+            selectedBrush = s
+            selectedBrush.classList.add("selected")
+    }
+
     document.getElementById("brush-list")!.appendChild(s)
-    s.addEventListener("click", () => {brushSize = sz})
+
+    s.addEventListener("click", () => {
+        if (selectedBrush) selectedBrush.classList.remove("selected")
+
+        selectedBrush = s
+        selectedBrush.classList.add("selected")
+        brushSize = sz
+    })
 }
 
 
