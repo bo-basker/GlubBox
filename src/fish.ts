@@ -1,5 +1,4 @@
 import { CANVAS_WIDTH, CANVAS_HEIGHT, MAX_FISH_SPEED } from "./constants"
-import { Particle } from "./particle"
 import { Simulation } from "./simulation"
 
 type Color = {r: number, g: number, b: number, a: number, v: number}
